@@ -1,0 +1,239 @@
+# Legacy-to-Logic (L2L) - Cursor AI Rules
+
+## Project Context
+
+You are building Legacy-to-Logic (L2L), a Python CLI tool that transforms legacy database schemas into AI-ready infrastructure. The tool generates semantic ontologies and MCP (Model Context Protocol) servers from cryptic legacy schemas.
+
+## Core Architecture
+
+```
+DDL/SQL Input → Schema Inspector → Semantic Mapper → OWL Generator → MCP Server
+                                                            ↓
+                                                      OntoGuard (Policy Layer)
+```
+
+## Tech Stack (MUST USE)
+
+- **Python 3.11+** - Type hints required on all functions
+- **Click** - CLI framework (not argparse)
+- **Rich** - Terminal output formatting
+- **SQLGlot** - SQL/DDL parsing (NOT raw regex)
+- **RDFLib** - OWL ontology generation
+- **MCP SDK** - Model Context Protocol server generation
+- **Anthropic SDK** - Claude API for semantic inference
+- **Pydantic** - Data validation and settings
+
+## Code Standards
+
+### Style
+- Black formatting (100 char line length)
+- Type hints on ALL function signatures
+- Docstrings in Google format
+- No print() statements - use Rich console
+
+### Error Handling
+- Custom exceptions in `l2l/exceptions.py`
+- Never swallow exceptions silently
+- Provide actionable error messages
+
+### Async
+- Use async/await for LLM calls and MCP server
+- Sync wrappers for CLI commands
+
+## Module Responsibilities
+
+### `l2l/inspector/` - Schema Inspection
+- Parse DDL files using SQLGlot
+- Extract: tables, columns, data types, constraints, foreign keys
+- Output: `CleanSchema` Pydantic model
+- Support: Postgres, MySQL, Oracle (later), DB2 (later)
+
+### `l2l/mapper/` - Semantic Mapping
+- Take `CleanSchema`, call Claude to infer business meaning
+- Map cryptic names → human-readable concepts
+- Output: `SemanticMapping` with confidence scores
+- Cache results to avoid redundant API calls
+
+### `l2l/ontology/` - OWL Generation
+- Convert `SemanticMapping` to formal OWL ontology
+- Use RDFLib for RDF/XML serialization
+- Define: Classes (tables), ObjectProperties (FKs), DataProperties (columns)
+- Output: Valid OWL file readable by Protégé
+
+### `l2l/mcp/` - MCP Server Generation
+- Generate standalone Python MCP server
+- Tools: `query_data`, `get_context`, `validate_action`
+- Self-contained - can run without L2L installed
+- Include connection pooling and error handling
+
+### `l2l/guard/` - OntoGuard Policy Layer
+- Validate agent actions against business rules
+- Rules defined in YAML files
+- Return: allowed/denied + reason + rule citation
+- Log all validation attempts
+
+## Pydantic Models (Use These)
+
+```python
+# l2l/models.py
+
+from pydantic import BaseModel
+from typing import Optional
+from enum import Enum
+
+class ColumnType(str, Enum):
+    STRING = "string"
+    INTEGER = "integer"
+    DECIMAL = "decimal"
+    DATE = "date"
+    DATETIME = "datetime"
+    BOOLEAN = "boolean"
+    BLOB = "blob"
+    UNKNOWN = "unknown"
+
+class Column(BaseModel):
+    name: str
+    data_type: ColumnType
+    nullable: bool = True
+    is_primary_key: bool = False
+    is_foreign_key: bool = False
+    references_table: Optional[str] = None
+    references_column: Optional[str] = None
+
+class Table(BaseModel):
+    name: str
+    columns: list[Column]
+    primary_key: list[str] = []
+
+class CleanSchema(BaseModel):
+    dialect: str
+    tables: list[Table]
+    
+class SemanticMapping(BaseModel):
+    original_name: str
+    inferred_name: str
+    description: str
+    confidence: float
+    entity_type: str  # "master", "transaction", "lookup", "junction"
+
+class DomainOntology(BaseModel):
+    namespace: str
+    classes: list[str]
+    object_properties: list[dict]
+    data_properties: list[dict]
+```
+
+## CLI Commands (Implement These)
+
+```bash
+# Main scan command
+l2l scan <input_path> [--output DIR] [--dialect postgres|mysql|oracle]
+
+# Serve existing ontology as MCP server
+l2l serve <ontology_path> [--port 3000]
+
+# Validate an action against OntoGuard rules
+l2l validate "<action_text>" [--rules-path DIR]
+
+# Show schema info without generating ontology
+l2l inspect <input_path>
+
+# Export mappings for review
+l2l export <ontology_path> --format json|csv|yaml
+```
+
+## File Patterns
+
+### Input: DDL Files
+```sql
+CREATE TABLE TBL_ELIG_001X (
+    ID_ELIG NUMBER(10) PRIMARY KEY,
+    CD_CIT_STAT VARCHAR2(3),
+    DT_EFF_FROM DATE,
+    AMT_BENEFIT NUMBER(12,2)
+);
+```
+
+### Output: Clean Schema JSON
+```json
+{
+    "dialect": "oracle",
+    "tables": [{
+        "name": "TBL_ELIG_001X",
+        "columns": [
+            {"name": "ID_ELIG", "data_type": "integer", "is_primary_key": true},
+            {"name": "CD_CIT_STAT", "data_type": "string", "nullable": true}
+        ]
+    }]
+}
+```
+
+### Output: Semantic Mapping
+```json
+{
+    "original_name": "TBL_ELIG_001X",
+    "inferred_name": "SocialBenefitEligibility",
+    "description": "Stores eligibility determinations for social benefit programs",
+    "confidence": 0.89,
+    "entity_type": "transaction"
+}
+```
+
+## LLM Prompts (Use These Templates)
+
+### Semantic Inference Prompt
+```
+You are analyzing a legacy database schema to infer business meaning.
+
+Given this table definition:
+{table_json}
+
+Infer:
+1. A human-readable name for this table
+2. A brief description of what it stores
+3. The entity type (master, transaction, lookup, junction)
+4. For each column, infer its business meaning
+
+Respond in JSON format only:
+{
+    "table_name": "InferredTableName",
+    "description": "What this table represents",
+    "entity_type": "transaction",
+    "columns": [
+        {"original": "CD_CIT_STAT", "inferred": "citizenshipStatus", "meaning": "..."}
+    ]
+}
+```
+
+## Testing Requirements
+
+- Unit tests for each module
+- Integration test: DDL → Ontology → MCP query
+- Mock LLM calls in tests (don't hit API)
+- Sample schemas in `samples/` directory
+
+## Common Pitfalls to Avoid
+
+1. **Don't use regex for SQL parsing** - Use SQLGlot
+2. **Don't block on LLM calls** - Use async
+3. **Don't hardcode dialects** - Use SQLGlot's dialect system
+4. **Don't generate invalid OWL** - Validate with RDFLib before saving
+5. **Don't ignore foreign keys** - They define relationships
+
+## When Stuck
+
+1. Check `samples/` for example inputs
+2. Run `l2l inspect` to debug schema parsing
+3. Check `CURSOR_PROMPTS/` for phase-specific guidance
+4. The OWL must be valid RDF/XML - test with RDFLib parser
+
+## Build Order
+
+Follow this sequence:
+1. `l2l/models.py` - Pydantic models first
+2. `l2l/inspector/` - Schema parsing
+3. `l2l/mapper/` - Semantic inference
+4. `l2l/ontology/` - OWL generation
+5. `l2l/mcp/` - MCP server
+6. `l2l/guard/` - OntoGuard
+7. `l2l/cli.py` - Wire it all together

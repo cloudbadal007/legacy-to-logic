@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "legacy-to-logic"
+version = "0.1.0"
+description = "Transform legacy databases into AI-ready infrastructure in 60 seconds"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+    { name = "Pankaj Kumar", email = "pankaj@thecivicstack.com" }
+]
+keywords = [
+    "ai",
+    "mcp",
+    "ontology",
+    "legacy-modernization",
+    "enterprise-ai",
+    "model-context-protocol"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "sqlglot>=23.0.0",
+    "rdflib>=7.0.0",
+    "pyyaml>=6.0.0",
+    "anthropic>=0.18.0",
+    "mcp>=0.1.0",
+    "pydantic>=2.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.23.0",
+    "black>=24.0.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+]
+db = [
+    "sqlalchemy>=2.0.0",
+    "psycopg2-binary>=2.9.0",
+    "cx_Oracle>=8.3.0",
+]
+
+[project.scripts]
+l2l = "l2l.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/cloudbadal007/legacy-to-logic"
+Documentation = "https://github.com/cloudbadal007/legacy-to-logic#readme"
+Repository = "https://github.com/cloudbadal007/legacy-to-logic"
+Issues = "https://github.com/cloudbadal007/legacy-to-logic/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["l2l"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "N", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
