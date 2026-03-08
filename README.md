@@ -256,9 +256,8 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ## Author
 
-**Pankaj Kumar** — Enterprise AI Architect | TheCivicStack
+**Pankaj Kumar** — Enterprise AI Architect
 
-- Website: [thecivicstack.com](https://thecivicstack.com)
 - LinkedIn: [pankaj-kumar](https://linkedin.com/in/pankaj-kumar-551b52a)
 - Medium: [@cloudpankaj](https://medium.com/@cloudpankaj)
 

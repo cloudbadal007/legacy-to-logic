@@ -61,7 +61,7 @@ Have an idea to improve L2L? **Suggest it**:
 
 - **Contributing**: [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Sponsoring**: [SPONSOR.md](SPONSOR.md)
-- **Contact**: [TheCivicStack](https://thecivicstack.com)
+- **Contact**: [GitHub](https://github.com/cloudbadal007/legacy-to-logic)
 
 ---
 

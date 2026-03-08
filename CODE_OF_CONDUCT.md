@@ -24,4 +24,4 @@ Maintainers may remove, edit, or reject content that violates this code. Repeate
 
 ## Contact
 
-Report concerns to the maintainers via [GitHub](https://github.com/cloudbadal007/legacy-to-logic) or [TheCivicStack](https://thecivicstack.com/contact).
+Report concerns to the maintainers via [GitHub](https://github.com/cloudbadal007/legacy-to-logic).

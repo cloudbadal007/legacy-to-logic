@@ -5,7 +5,7 @@
 If you discover a security vulnerability, please report it responsibly:
 
 1. **Do not** open a public issue.
-2. **Email** the maintainer: [contact via thecivicstack.com](https://thecivicstack.com/contact) or create a **private security advisory** on GitHub: [Report vulnerability](https://github.com/cloudbadal007/legacy-to-logic/security/advisories/new).
+2. Create a **private security advisory** on GitHub: [Report vulnerability](https://github.com/cloudbadal007/legacy-to-logic/security/advisories/new).
 3. Include a clear description and steps to reproduce.
 
 We aim to acknowledge within 48 hours and provide an initial assessment within 7 days.

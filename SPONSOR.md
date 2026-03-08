@@ -34,7 +34,7 @@ Click the **Sponsor** button on the repository page, or visit:
 ### Other Options
 
 - **Open Collective** — For organizational sponsors (coming soon)
-- **Direct** — [Contact the maintainer](https://thecivicstack.com/contact)
+- **Direct** — [Contact via GitHub](https://github.com/cloudbadal007/legacy-to-logic)
 
 ---
 
