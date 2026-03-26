@@ -81,6 +81,20 @@ l2l scan schema.sql
 └─────────────────┘
 ```
 
+## COBOL Semantic Validation
+
+Companion code for [Anthropic Can Read Your COBOL. IBM Lost $31 Billion. I Built the Layer That Preserves the Meaning.](https://medium.com/@cloudpankaj)
+
+Claude Code can translate COBOL syntax. This module checks that modernised code still matches the original **business semantics** using OWL ontologies and SHACL constraints (status codes like `"OH"` disambiguated by paragraph, portable rules for agents).
+
+```bash
+cd cobol-semantic-validation
+pip install -r requirements.txt
+python run_demo.py
+```
+
+See [cobol-semantic-validation/README.md](cobol-semantic-validation/README.md) for full documentation and tests.
+
 ## Quick Start
 
 ### Installation

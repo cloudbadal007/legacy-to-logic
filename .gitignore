@@ -43,6 +43,9 @@ htmlcov/
 .l2l_cache/
 output/
 
+# COBOL semantic validation (generated TTL)
+cobol-semantic-validation/outputs/*.ttl
+
 # Environment
 .env
 .env.local
