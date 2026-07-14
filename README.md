@@ -224,7 +224,7 @@ result = ontoguard.validate(action)
 ## Use Cases
 
 ### Government Legacy Modernization
-Point L2L at your Cúram/SPM database and make it queryable by caseworker AI assistants.
+Point L2L at a legacy welfare-eligibility database and make it queryable by caseworker AI assistants.
 
 ### Enterprise Data Democratization
 Let business analysts query decades-old Oracle databases using natural language.
