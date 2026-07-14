@@ -18,14 +18,14 @@ console = Console()
 
 
 SEMANTIC_INFERENCE_PROMPT = """You are analyzing a legacy database schema to infer business meaning.
-This schema comes from a government social services system (similar to Cúram/SPM).
+This schema comes from a government social services / welfare-eligibility system.
 
 Given this table definition:
 {table_json}
 
 Common legacy naming patterns:
 - TBL_ prefix = table
-- SPM_ prefix = Social Program Management
+- LKP_ prefix = lookup table
 - CD_ prefix = code/status field
 - DT_ prefix = date field
 - AMT_ prefix = amount/currency field
@@ -39,7 +39,6 @@ Common legacy naming patterns:
 - _HDR suffix = header/parent record
 - _DTL suffix = detail/child record
 - _MST suffix = master record
-- LKP_ prefix = lookup table
 
 Infer the business meaning. Respond ONLY with valid JSON (no markdown):
 {{
@@ -223,7 +222,7 @@ class SemanticMapper:
     def _fallback_name(self, name: str, is_column: bool = False) -> str:
         """Generate fallback name when API fails."""
         # Remove common prefixes
-        prefixes = ["TBL_", "SPM_", "LKP_", "CD_", "DT_", "AMT_", "ID_", "NM_", "NO_", "TX_", "IND_", "FK_"]
+        prefixes = ["TBL_", "LKP_", "CD_", "DT_", "AMT_", "ID_", "NM_", "NO_", "TX_", "IND_", "FK_"]
         clean = name
         for prefix in prefixes:
             if clean.upper().startswith(prefix):

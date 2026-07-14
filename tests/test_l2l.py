@@ -199,7 +199,7 @@ class TestSchemaInspector:
         assert schema.column_count >= 50
         table_names = [t.name for t in schema.tables]
         assert "TBL_ELIG_001X" in table_names
-        assert "SPM_CASE_HDR" in table_names
+        assert "TBL_CASE_HDR" in table_names
         assert "LKP_PROG_TYP" in table_names
 
 

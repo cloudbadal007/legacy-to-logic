@@ -142,7 +142,7 @@ PolicyViolation, ValidationResult
 
 ```
 You are analyzing a legacy database schema to infer business meaning.
-Schema from government social services (Cúram/SPM style).
+Schema from a government social services / welfare-eligibility system.
 
 Given: {table_json}
 

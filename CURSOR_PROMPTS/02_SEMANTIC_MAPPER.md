@@ -53,7 +53,7 @@ class SemanticMapping(BaseModel):
 
 ```python
 SEMANTIC_INFERENCE_PROMPT = """You are analyzing a legacy database schema to infer business meaning.
-This schema comes from a government social services system (similar to Cúram/SPM).
+This schema comes from a government social services / welfare-eligibility system.
 
 Given this table definition:
 {table_json}
@@ -321,8 +321,8 @@ $ l2l scan samples/sample_legacy_schema.sql
 🧠 Inferring semantics...
    TBL_ELIG_001X    → SocialBenefitEligibility (89%)
    CD_CIT_STAT      → CitizenshipStatus (92%)
-   SPM_CASE_HDR     → CaseHeader (95%)
-   SPM_CASE_DTL     → CaseDetail (94%)
+   TBL_CASE_HDR     → CaseHeader (95%)
+   TBL_CASE_DTL     → CaseDetail (94%)
    TBL_PRSN_ADDR    → PersonAddress (91%)
    ... (42 more mappings)
 

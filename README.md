@@ -25,7 +25,7 @@
 
 Billions of rows of mission-critical data are trapped in legacy databases (Oracle, DB2, Postgres) used by governments and enterprises. These systems have:
 
-- Cryptic table names (`TBL_ELIG_001X`, `SPM_V6_STAT`)
+- Cryptic table names (`TBL_ELIG_001X`, `TBL_STAT_V6`)
 - No documentation
 - Complex business rules embedded in stored procedures
 - No way for modern AI agents to understand them
@@ -138,7 +138,7 @@ $ l2l scan samples/sample_legacy_schema.sql
 🧠 Inferring semantics...
    TBL_ELIG_001X    → SocialBenefitEligibility
    CD_CIT_STAT      → CitizenshipStatus
-   SPM_CASE_HDR     → CaseHeader
+   TBL_CASE_HDR     → CaseHeader
    ... (44 more mappings)
 
 📐 Generating ontology...

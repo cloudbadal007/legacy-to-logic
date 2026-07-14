@@ -184,7 +184,7 @@ When running `l2l inspect samples/sample_legacy_schema.sql`:
 ┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━╇━━━━━━━━━━━━━━━━━━━┩
 │ ID_ELIG        │ integer  │ ✓  │                   │
 │ CD_CIT_STAT    │ string   │    │                   │
-│ FK_CASE_ID     │ integer  │    │ SPM_CASE_HDR      │
+│ FK_CASE_ID     │ integer  │    │ TBL_CASE_HDR      │
 │ DT_EFF_FROM    │ date     │    │                   │
 │ AMT_BENEFIT    │ decimal  │    │                   │
 └────────────────┴──────────┴────┴───────────────────┘
